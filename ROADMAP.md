@@ -320,12 +320,12 @@ Three steps, each building on the previous one:
 
 ## Can a system-wide install add the plugin for everyone?
 
-Yes, according to Claude Code's documentation of [managed settings](https://code.claude.com/docs/en/managed-settings) and [plugins in organizations](https://code.claude.com/docs/en/plugins/org). An admin puts a file in `/etc/claude-code/managed-settings.json`, or a drop-in in `/etc/claude-code/managed-settings.d/`, that does two things:
+Yes, according to Claude Code's documentation of [managed settings](https://code.claude.com/docs/en/managed-settings) and [plugins in organizations](https://code.claude.com/docs/en/plugins/org). An admin, or `setup.sh`, adds a drop-in file of its own, `/etc/claude-code/managed-settings.d/gpushare.json`. It never edits `managed-settings.json`, which belongs to the admin and isn't meant to be changed by a script. The drop-in does two things:
 
 - registers the checkout as a marketplace (`extraKnownMarketplaces`, with a `directory` source; read access for every user is enough);
 - enables the plugin (`enabledPlugins`).
 
-Claude Code then installs the plugin at each user's next session, without asking. Turning on `autoUpdate` for that marketplace delivers new plugin versions to everyone. A sketch, still to be verified on a server:
+Claude Code then installs the plugin at each user's next session, without asking. Turning on `autoUpdate` for that marketplace delivers new plugin versions to everyone. Uninstalling is removing the drop-in. A sketch of `gpushare.json`, still to be verified on a server:
 
 ```json
 {
